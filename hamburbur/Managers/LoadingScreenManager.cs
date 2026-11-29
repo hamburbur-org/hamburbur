@@ -79,13 +79,13 @@ public class LoadingScreenManager : Singleton<LoadingScreenManager>
         bool videoStarted = false;
 
         // Exit Button
-        tutorialScreen.transform.GetChild(0).AddComponent<ButtonCollider>().OnPress += () => shouldClose = true;
+        tutorialScreen.transform.GetChild(0).AddComponent<NonMenuButtonCollider>().OnPress += () => shouldClose = true;
 
         player.loopPointReached += _ => shouldClose = true;
 
         while (!shouldClose)
         {
-            if (tutorialScreen == null)
+            if (!tutorialScreen)
                 yield break;
 
             if (player.isPlaying)
@@ -123,7 +123,7 @@ public class LoadingScreenManager : Singleton<LoadingScreenManager>
 
         while (time < Duration)
         {
-            if (obj == null)
+            if (!obj)
                 yield break;
 
             time += Time.deltaTime;
