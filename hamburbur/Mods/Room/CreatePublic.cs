@@ -1,8 +1,11 @@
 using System;
+using System.Threading.Tasks;
 using GorillaGameModes;
 using GorillaNetworking;
 using GorillaTagScripts;
+using hamburbur.Managers;
 using hamburbur.Mod_Backend;
+using Oculus.Platform;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 namespace hamburbur.Mods.Room;
@@ -11,36 +14,63 @@ namespace hamburbur.Mods.Room;
         AccessSetting.Public, EnabledType.Disabled, 0)]
 public class CreatePublic : hamburburmod
 {
-    protected override void Pressed()
-    {
-        string         roomName     = PhotonNetworkController.Instance.RandomRoomName();
-        const bool     IsPublic     = true;
-        const JoinType RoomJoinType = JoinType.Solo;
+    protected override void Pressed() => _ = CreatePublicRoom();
 
-        RoomConfig roomConfig = new()
+    private async static Task<bool> CreatePublicRoom()
+    {
+        NetworkSystem           network    = NetworkSystem.Instance;
+        PhotonNetworkController controller = PhotonNetworkController.Instance;
+        GorillaComputer         computer   = GorillaComputer.instance;
+
+        if (network.netState != NetSystemState.Idle && network.netState != NetSystemState.InGame)
+            return false;
+
+        GorillaNetworkJoinTrigger trigger = null;
+
+        if (network.InRoom)
+            trigger = computer.GetJoinTriggerFromFullGameModeString(network.GameModeString);
+
+        if (!trigger && VRRig.LocalRig.zoneEntity)
         {
-                createIfMissing = true,
-                isJoinable      = true,
-                isPublic        = IsPublic,
-                MaxPlayers = RoomSystem.GetRoomSizeForCreate(
-                        (PhotonNetworkController.Instance.currentJoinTrigger ??
-                         GorillaComputer.instance.GetJoinTriggerForZone("forest")).zone,
-                        Enum.Parse<GameModeType>(GorillaComputer.instance.currentGameMode.Value, true), !IsPublic,
-                        SubscriptionManager.IsLocalSubscribed()),
-                CustomProps = new Hashtable
-                {
-                        {
-                                "gameMode",
-                                PhotonNetworkController.Instance.currentJoinTrigger.GetFullDesiredGameModeString() ??
-                                "forest|DEFAULT|Casual"
-                        },
-                        { "platform", PhotonNetworkController.Instance.platformTag },
-                        { "queueName", GorillaComputer.instance.currentQueue },
-                },
+            string zone = VRRig.LocalRig.zoneEntity.currentZone.GetName();
+            trigger = computer.GetJoinTriggerForZone(zone);
+        }
+
+        if (!trigger)
+        {
+            NotificationManager.SendNotification("<color=red>Error</color>","Could not find a valid network trigger to use for room creation", 6f, true, true);
+            return false;
+        }
+
+        string gameMode = trigger.GetFullDesiredGameModeString();
+
+        if (network.InRoom && network.GameModeString.StartsWith(trigger.networkZone, StringComparison.OrdinalIgnoreCase))
+            gameMode = network.GameModeString;
+        
+        RoomConfig config = RoomConfig.AnyPublicConfig();
+
+        config.MaxPlayers = trigger.GetRoomSize(false);
+
+        config.CustomProps = new Hashtable
+        {
+                { "gameMode", gameMode },
+                { "platform", PhotonNetworkController.Instance.platformTag },
+                { "queueName", computer.currentQueue },
+                { "language", LocalisationManager.CurrentLanguage.ToString() },
+                { "fan_club", "false" },
         };
 
-        PhotonNetworkController.Instance.currentJoinType = RoomJoinType;
+        config.SearchFilter = new Hashtable
+        {
+                { Constants.HamburburUrl,
+                        Guid.NewGuid().ToString("N") },
+        };
+        
+        computer.allowedMapsToJoin = trigger.myCollider.myAllowedMapsToJoin;
+        controller.currentJoinTrigger = trigger;
 
-        NetworkSystem.Instance.ConnectToRoom(roomName, roomConfig);
+        NetJoinResult result = await network.ConnectToRoom(null, config);
+
+        return result == NetJoinResult.FallbackCreated;
     }
 }

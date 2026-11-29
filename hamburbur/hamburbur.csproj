@@ -50,7 +50,7 @@
             <HintPath>$(GameAssemblyPath)\LIV.LCK_GorillaTag.dll</HintPath>
         </Reference>
         <Reference Include="Modio">
-          <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed\Modio.dll</HintPath>
+          <HintPath>$(GameAssemblyPath)\Modio.dll</HintPath>
         </Reference>
         <Reference Include="Mono.Security">
             <HintPath>$(GameAssemblyPath)\Mono.Security.dll</HintPath>
@@ -117,6 +117,9 @@
         </Reference>
         <Reference Include="Unity.InputSystem">
             <HintPath>$(GameAssemblyPath)\Unity.InputSystem.dll</HintPath>
+        </Reference>
+        <Reference Include="Unity.Localization">
+          <HintPath>$(GameAssemblyPath)\Unity.Localization.dll</HintPath>
         </Reference>
         <Reference Include="Unity.Mathematics">
             <HintPath>$(GameAssemblyPath)\Unity.Mathematics.dll</HintPath>

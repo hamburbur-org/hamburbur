@@ -57,7 +57,7 @@ public class TagAll : hamburburmod
 
             RigUtils.RigPosition = rigToTag.transform.position + new Vector3(0f, -3f, 0f);
 
-            GTPlayer.Instance.leftHand.controllerTransform.position = rigToTag.transform.position;
+            VRRig.LocalRig.FlagJustTeleported();
             VRRig.LocalRig.leftHand.rigTarget.transform.position    = rigToTag.transform.position;
 
             GameMode.ReportTag(rigToTag.OwningNetPlayer());

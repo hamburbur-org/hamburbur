@@ -443,7 +443,7 @@ public class Plugin : MonoBehaviour
     {
         customBoardTextEnabled = enabled;
 
-        if (motdBodyText == null || motdHeadingText == null || cocHeadingText == null || cocText == null)
+        if (!motdBodyText || !motdHeadingText || !cocHeadingText || !cocText)
             return;
 
         if (enabled)
@@ -458,10 +458,10 @@ public class Plugin : MonoBehaviour
 
     private void ApplyCustomBoardText()
     {
-        if (motdTitleDataDisplay != null)
+        if (motdTitleDataDisplay)
             motdTitleDataDisplay.enabled = false;
 
-        if (cocTitleDataDisplay != null)
+        if (cocTitleDataDisplay)
             cocTitleDataDisplay.enabled = false;
 
         motdBodyText.text    = HamburburOrgData.Data["messageOfTheDayText"].ToObject<string>();
@@ -496,7 +496,7 @@ public class Plugin : MonoBehaviour
 
     private void EnsureCustomBoardTextStyle()
     {
-        if (cocHeadingText != null && cocHeadingText.text != "<size=175%><b>hamburbur</b></size>")
+        if (cocHeadingText && cocHeadingText.text != "<size=175%><b>hamburbur</b></size>")
             cocHeadingText.text = "<size=175%><b>hamburbur</b></size>";
 
         ApplyCustomBoardTextStyle(welcomeToGorillaTagHeadingText);
@@ -509,7 +509,7 @@ public class Plugin : MonoBehaviour
 
     private static void RefreshTitleDataDisplay(PlayFabTitleDataTextDisplay titleDataDisplay, bool wasEnabled)
     {
-        if (titleDataDisplay == null)
+        if (!titleDataDisplay)
             return;
 
         titleDataDisplay.enabled = wasEnabled;

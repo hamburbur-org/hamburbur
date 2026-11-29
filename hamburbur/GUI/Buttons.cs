@@ -291,9 +291,9 @@ public static class Buttons
 
             [nameof(Visual)] =
             [
-                    (typeof(AntiLurker), null),
-                    (typeof(GhostVision), null),
-                    (typeof(DisableTerraformer), null),
+                    //(typeof(AntiLurker), null),
+                    //(typeof(GhostVision), null),
+                    //(typeof(DisableTerraformer), null),
                     (typeof(ResetTime), null),
                     (typeof(TimeSetter), null),
                     (typeof(NoRain), null),
@@ -372,6 +372,8 @@ public static class Buttons
                     (typeof(FuckWithGShirtsNetworking), null),
                     (typeof(ReportGun), null),
                     (typeof(SolidPlayers), null),
+                    (typeof(ProjectileSpray), null),
+                    (typeof(ChangeProjectileType), null),
             ],
 
             [nameof(BlockMods)] =
@@ -427,7 +429,7 @@ public static class Buttons
 
             ["Master Client"] =
             [
-                    (typeof(SpawnLucy), null),
+                    /*(typeof(SpawnLucy), null),
                     (typeof(FastLucy), null),
                     (typeof(SlowLucy), null),
                     (typeof(FreezeLucy), null),
@@ -437,8 +439,8 @@ public static class Buttons
                     (typeof(SpamLucyGong), null),
                     (typeof(LurkerMoveGun), null),
                     (typeof(LurkerAttackGun), null),
-                    //(typeof(FastBroomsticks), null),
-                    //(typeof(SlowBroomsticks), null),
+                    (typeof(FastBroomsticks), null),
+                    (typeof(SlowBroomsticks), null),*/
                     (typeof(SpamGrayZone), null),
                     (typeof(GrayZone), null),
                     (typeof(SpamTagGun), null),

@@ -58,7 +58,7 @@ public class TugGun : hamburburmod
 
     private IEnumerator TryTagPlayer(VRRig rigToTag)
     {
-        if (rigToTag == null || rigToTag.IsTagged())
+        if (!rigToTag || rigToTag.IsTagged())
             yield break;
 
         if (Tools.Utils.IsMasterClient)
@@ -78,7 +78,7 @@ public class TugGun : hamburburmod
 
             RigUtils.RigPosition = rigToTag.transform.position + new Vector3(0f, -3f, 0f);
 
-            GTPlayer.Instance.leftHand.controllerTransform.position = rigToTag.transform.position;
+            VRRig.LocalRig.FlagJustTeleported();
             VRRig.LocalRig.leftHand.rigTarget.transform.position    = rigToTag.transform.position;
             GameMode.ReportTag(rigToTag.creator);
 

@@ -83,14 +83,14 @@ public class BoxESP3D : hamburburmod
         else
         {
             Transform oldBox = rig.transform.Find(BoxGUID);
-            if (oldBox != null)
+            if (oldBox)
                 oldBox.gameObject.Obliterate();
         }
     }
 
     private void CreateBox(VRRig rig)
     {
-        if (rig == null || rig.IsLocalRig() || boxes.ContainsKey(rig))
+        if (!rig || rig.IsLocalRig() || boxes.ContainsKey(rig))
             return;
 
         GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
