@@ -130,7 +130,7 @@ public static class Extensions
     }
 
     public static bool IsLocalRig(this VRRig rig) =>
-            rig != null && rig.isLocal;
+            rig && rig.isLocal;
 
     public static NetPlayer GetNetPlayer(this VRRig rig) => rig?.Creator;
 
@@ -151,6 +151,21 @@ public static class Extensions
     public static Vector3   Velocity(this        VRRig rig) => RigUtils.RigVelocities.GetValueOrDefault(rig, Vector3.zero);
     public static int       Ping(this            VRRig rig) => PingLogger.PlayerPing.GetValueOrDefault(rig, 0);
     public static bool      IsTagged(this        VRRig rig) => TagManager.Instance.TaggedRigs.Contains(rig);
+    
+    public static Color GetTrueColour(this VRRig rig)
+    {
+        if (rig.bodyRenderer.cosmeticBodyType == GorillaBodyType.Skeleton)
+            return Color.green;
+
+        return rig.setMatIndex switch
+               {
+                       1       => Color.red,
+                       2 or 11 => new Color(1f, 0.3288f, 0f, 1f),
+                       3 or 7  => Color.blue,
+                       12      => Color.green,
+                       var _   => rig.playerColor,
+               };
+    }
 
     public static Task<string> GetCreationDate(this VRRig rig)
     {

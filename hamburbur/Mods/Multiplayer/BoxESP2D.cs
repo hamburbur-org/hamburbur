@@ -28,7 +28,7 @@ public class BoxESP2D : hamburburmod
         foreach ((VRRig rig, BoxData boxData) in boxes)
         {
             boxData.BoxTransform.LookAt(Camera.main.transform);
-            boxData.SetBoxColour(GetTargetColour(rig));
+            boxData.SetBoxColour(rig.GetTrueColour());
         }
     }
 
@@ -100,24 +100,9 @@ public class BoxESP2D : hamburburmod
         boxes.Add(rig, boxData);
 
         UpdateBoxVisuals(FirstPersonVisuals.FirstPersonOnly);
-        boxData.SetBoxColour(GetTargetColour(rig));
+        boxData.SetBoxColour(rig.GetTrueColour());
         box.transform.localScale = Vector3.one * 0.8f;
         box.name                 = BoxGUID;
-    }
-
-    private Color GetTargetColour(VRRig rig)
-    {
-        if (rig.bodyRenderer.cosmeticBodyType == GorillaBodyType.Skeleton)
-            return Color.green;
-
-        return rig.setMatIndex switch
-               {
-                       1       => Color.red,
-                       2 or 11 => new Color(1f, 0.3288f, 0f, 1f),
-                       3 or 7  => Color.blue,
-                       12      => Color.green,
-                       var _   => rig.playerColor,
-               };
     }
 
     private struct BoxData

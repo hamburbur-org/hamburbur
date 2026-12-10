@@ -27,7 +27,7 @@ public class BoxESP3D : hamburburmod
             if (rig == null || renderer == null)
                 continue;
 
-            Color newColor = GetTargetColour(rig);
+            Color newColor = rig.GetTrueColour();
             renderer.material.color = new Color(newColor.r, newColor.g, newColor.b, 0.4f);
 
             renderer.transform.rotation   = rig.transform.rotation;
@@ -102,7 +102,7 @@ public class BoxESP3D : hamburburmod
 
         if (box.TryGetComponent(out Renderer renderer))
         {
-            Color boxColor = GetTargetColour(rig);
+            Color boxColor = rig.GetTrueColour();
             renderer.material.shader = Shaders.TextShader;
             renderer.material.color  = new Color(boxColor.r, boxColor.g, boxColor.b, 0.4f);
             boxes[rig]               = renderer;
@@ -111,20 +111,5 @@ public class BoxESP3D : hamburburmod
         UpdateBoxVisuals(FirstPersonVisuals.FirstPersonOnly);
 
         box.GetComponent<BoxCollider>().Obliterate();
-    }
-
-    private Color GetTargetColour(VRRig rig)
-    {
-        if (rig.bodyRenderer.cosmeticBodyType == GorillaBodyType.Skeleton)
-            return Color.green;
-
-        return rig.setMatIndex switch
-               {
-                       1       => Color.red,
-                       2 or 11 => new Color(1f, 0.3288f, 0f, 1f),
-                       3 or 7  => Color.blue,
-                       12      => Color.green,
-                       var _   => rig.playerColor,
-               };
     }
 }

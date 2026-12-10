@@ -29,6 +29,7 @@ public class ButtonPressSound : hamburburmod
             "Krisp Wood",
             "Rustic Click",
             "Drip",
+            "Qubit",
     ];
 
     public static   ButtonPressSound Instance { get; private set; }

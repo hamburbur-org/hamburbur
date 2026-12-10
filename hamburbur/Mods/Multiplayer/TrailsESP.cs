@@ -30,7 +30,7 @@ public class TrailsESP : hamburburmod
     {
         foreach (KeyValuePair<VRRig, TrailRenderer> entry in trails.ToArray())
         {
-            if (entry.Key == null || entry.Value == null)
+            if (!entry.Key || !entry.Value)
             {
                 if (entry.Value != null)
                     entry.Value.gameObject.Obliterate();
@@ -69,7 +69,7 @@ public class TrailsESP : hamburburmod
         trailObject.transform.localPosition = new Vector3(0f, -0.45f, 0f);
 
         TrailRenderer trail  = trailObject.AddComponent<TrailRenderer>();
-        Color         colour = GetTargetColour(rig);
+        Color         colour = rig.GetTrueColour();
         float         width  = 0.035f * (GTPlayer.Instance?.scale ?? 1f);
 
         trail.time              = 2.5f;

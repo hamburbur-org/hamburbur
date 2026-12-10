@@ -283,7 +283,10 @@ public static class Buttons
                     (typeof(BoxESP3D), null),
                     (typeof(BoxESP2D), null),
                     (typeof(BoxESP4D), null),
+                    (typeof(GlowChams), null),
+                    (typeof(OutlineEsp), null),
                     (typeof(InfoNametags), null),
+                    (typeof(VaðlaheiðarvegavinnuverkfærageymsluskúraútidyralyklakippuhringurinnNametags), null),
                     (typeof(Boners), null),
                     (typeof(CosmeticEsp), null),
                     (typeof(RareCosmeticEsp), null),
@@ -299,6 +302,7 @@ public static class Buttons
                     (typeof(NoRain), null),
                     (typeof(CleanUpForest), null),
                     (typeof(DisableLeaves), null),
+                    (typeof(Echolocation), null),
             ],
 
             [nameof(Misc)] =
@@ -332,6 +336,7 @@ public static class Buttons
                     (typeof(FasterRemoveFriendDelay), null),
                     (typeof(RestartGame), null),
                     (typeof(QuitGame), null),
+                    (typeof(RemoveAutoModMute), null),
             ],
 
             [nameof(Rig)] =
@@ -354,6 +359,8 @@ public static class Buttons
                     (typeof(SmoothRig), null),
                     (typeof(CopyMovementGun), null),
                     (typeof(ShadowCloneGun), null),
+                    (typeof(NoFingerMovement), null),
+                    (typeof(LegsNotArms), null),
             ],
 
             [EvolvingCosmeticManager.CategoryName] = [],
@@ -411,6 +418,7 @@ public static class Buttons
             [
                     (typeof(EmojiName), null),
                     (typeof(ForceFriend), null),
+                    (typeof(ProjectileCrash), null),
                     (typeof(LagGun), null),
                     //(typeof(VStumpCrashGun), null),
                     //(typeof(VStumpCrashAll), null),

@@ -18,6 +18,7 @@ public class MenuSoundTheme : hamburburmod
             "Minimal",
             "UI",
             "MacOS",
+            "Qubit",
     ];
 
     public static MenuSoundTheme Instance { get; private set; }

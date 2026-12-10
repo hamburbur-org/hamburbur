@@ -12,6 +12,9 @@ public class HamburburPromotionManager : Singleton<HamburburPromotionManager>
     public GameObject RandomAssPoster;
     private                              GameObject stumpObj;
 
+    private GameObject crab;
+    private AudioSource crabMusic;
+
     private void Start()
     {
         RandomAssPoster                      = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -28,6 +31,42 @@ public class HamburburPromotionManager : Singleton<HamburburPromotionManager>
         renderer.sharedMaterial.mainTexture = Plugin.Instance.HamburburBundle.LoadAsset<Texture2D>(Tools.Utils.RandomBoolean() ? "fin" : "amen");
         renderer.sharedMaterial.EnableKeyword("_USE_TEXTURE");
         renderer.sharedMaterial.color = Color.white;
+
+        crab                    = Instantiate(Plugin.Instance.HamburburBundle.LoadAsset<GameObject>("DanceCrabDance"));
+        crab.transform.position = new Vector3(43.4096f, 9.3196f, 29.8723f);
+        crab.transform.rotation = Quaternion.Euler(0f, 300f, 20f);
+        crab.transform.localScale = Vector3.one * 0.6667f;
+        
+        crabMusic               = crab.transform.GetComponentInChildren<AudioSource>();
+        crabMusic.spatialBlend = 1f;
+        crabMusic.rolloffMode  = AudioRolloffMode.Custom;
+        crabMusic.minDistance  = 0.3f;
+        crabMusic.maxDistance  = 5f;
+        crabMusic.dopplerLevel = 0f;
+        crabMusic.loop         = true;
+
+        AnimationCurve rolloff = new(
+                new Keyframe(0f,    1f),
+                new Keyframe(0.06f, 1f),
+                new Keyframe(0.2f,  0.75f),
+                new Keyframe(0.4f,  0.35f),
+                new Keyframe(0.6f,  0.12f),
+                new Keyframe(0.8f,  0.025f),
+                new Keyframe(0.9f,  0.005f),
+                new Keyframe(1f,    0f)
+        );
+
+        for (int i = 0; i < rolloff.length; i++)
+            rolloff.SmoothTangents(i, 0f);
+
+        crabMusic.SetCustomCurve(AudioSourceCurveType.CustomRolloff, rolloff);
+        
+        if (!crabMusic.isPlaying)
+            crabMusic.Play();
+        
+        // My slop is better than another axioms slop
+        // https://files.hamburbur.org/hamburburSlopIsBetter.png
+        GameObject.Find("Networking Scripts/BundleManager/TreeRoomBundles/Canvas/EndCap_Treeroom")?.Destroy();
     }
 
     public void CreateStumpStatus(string text, Texture2D icon)

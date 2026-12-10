@@ -16,6 +16,33 @@ public static class PatchManager
     private static bool IsLockedDown { get; set; }
 
     private static string LockdownReason { get; set; }
+    
+    public static bool Patch(
+            MethodBase    original,
+            HarmonyMethod prefix        = null,
+            HarmonyMethod postfix       = null,
+            HarmonyMethod transpiler    = null,
+            HarmonyMethod finalizer     = null,
+            HarmonyMethod ilmanipulator = null)
+    {
+        if (IsLockedDown)
+            return false;
+
+        instance ??= new Harmony(Constants.PluginGuid);
+
+        try
+        {
+            instance.Patch(original, prefix, postfix, transpiler, finalizer, ilmanipulator);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            FailedPatches++;
+
+            Debug.LogError($"Failed to patch {original?.DeclaringType?.FullName}.{original?.Name}: {ex}");
+            return false;
+        }
+    }
 
     public static bool PatchAll()
     {
@@ -88,6 +115,8 @@ public static class PatchManager
         // GeneralFailureMessage calls NetworkSystem.Instance.SetWrongVersion() which prevents you from connecting to lobbies
         GorillaComputer.instance.GeneralFailureMessage(LockdownReason.ToUpper());
     }
+    
+    public static void Unpatch(MethodBase original, MethodInfo patch) => instance?.Unpatch(original, patch);
 
     public static void UnpatchAll()
     {

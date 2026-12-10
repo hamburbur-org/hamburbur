@@ -146,7 +146,7 @@ public class ProjectileSpray : hamburburmod
         float interval = limiter.timeCooldown /
                          limiter.callHistoryLength;
 
-        return Mathf.Max(MinimumInterval, interval * 1.2f);
+        return Mathf.Max(MinimumInterval, interval * 1.1f);
     }
 
     private void RestoreThrowable()
@@ -185,8 +185,10 @@ public class ChangeProjectileType : hamburburmod
             if (projectiles.Count == 0)
                 return AssociatedAttribute.Name + "Loading...";
 
-            return AssociatedAttribute.Name +
-                   projectiles[Mathf.Clamp(IncrementalValue, 0, projectiles.Count - 1)].Name;
+            (int Index, string Name, string Id) entry =
+                    projectiles[Mathf.Clamp(IncrementalValue, 0, projectiles.Count - 1)];
+
+            return $"{AssociatedAttribute.Name}{entry.Name} ({entry.Index})";
         }
     }
 

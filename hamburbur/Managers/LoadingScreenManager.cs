@@ -116,7 +116,7 @@ public class LoadingScreenManager : Singleton<LoadingScreenManager>
 
     private static IEnumerator ShrinkAndDestroy(GameObject obj)
     {
-        const float Duration = 0.25f;
+        const float Duration = 0.5f;
         float       time     = 0f;
 
         Vector3 startScale = obj.transform.localScale;

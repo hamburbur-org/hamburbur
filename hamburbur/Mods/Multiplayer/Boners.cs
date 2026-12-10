@@ -32,7 +32,7 @@ public class Boners : hamburburmod
         rig.skeleton.enabled                  = true;
         rig.skeleton.renderer.enabled         = true;
         rig.skeleton.renderer.material.shader = Shaders.TextShader;
-        rig.skeleton.renderer.material.color  = GetTargetColour(rig);
+        rig.skeleton.renderer.material.color  = rig.GetTrueColour();
     }
 
     private void UnSkellonifyRig(VRRig rig)
@@ -40,20 +40,5 @@ public class Boners : hamburburmod
         rig.skeleton.enabled                  = false;
         rig.skeleton.renderer.enabled         = false;
         rig.skeleton.renderer.material.shader = Shaders.UberShader;
-    }
-
-    private Color GetTargetColour(VRRig rig)
-    {
-        if (rig.bodyRenderer.cosmeticBodyType == GorillaBodyType.Skeleton)
-            return Color.green;
-
-        return rig.setMatIndex switch
-               {
-                       1       => Color.red,
-                       2 or 11 => new Color(1f, 0.3288f, 0f, 1f),
-                       3 or 7  => Color.blue,
-                       12      => Color.green,
-                       var _   => rig.playerColor,
-               };
     }
 }

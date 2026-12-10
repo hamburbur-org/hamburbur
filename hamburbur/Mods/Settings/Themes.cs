@@ -499,6 +499,17 @@ public class Themes : hamburburmod
                 -0.29f,
                 false
             ),
+            
+            (
+                "RealQubit",
+                "Qubit",
+                new Vector3(0f, 0f, 0f),
+                Quaternion.Euler(90f, 0f, 0f),
+                new Color(0.6862745f, 0.4431372f, 0.9372549f, 1f),
+                new Color(0f,         0f,         0f,         1f),
+                -0.29f,
+                false
+            ),
     ];
 
     static Themes()

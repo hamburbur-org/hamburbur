@@ -37,6 +37,7 @@ public class MenuSoundsHandler : Singleton<MenuSoundsHandler>
     private AudioClip Creamy        { get; set; }
     private AudioClip Minimal       { get; set; }
     private AudioClip Boop          { get; set; }
+    private AudioClip Qubit          { get; set; }
 
     public int MenuSoundSetCount => menuSoundSets.Count;
 
@@ -73,6 +74,11 @@ public class MenuSoundsHandler : Singleton<MenuSoundsHandler>
         RegisterMenuSoundSet(
                 "MacOS",
                 bundle.LoadAsset<AudioClip>("Breeze"));
+        
+        RegisterMenuSoundSet(
+                "Qubit",
+                bundle.LoadAsset<AudioClip>("QubitOpen"),
+                bundle.LoadAsset<AudioClip>("QubitClose"));
 
         RegisterMenuSoundSet("Silent");
 
@@ -100,6 +106,7 @@ public class MenuSoundsHandler : Singleton<MenuSoundsHandler>
         Creamy        = bundle.LoadAsset<AudioClip>("creamy");
         Minimal       = bundle.LoadAsset<AudioClip>("minimalPress");
         Boop          = bundle.LoadAsset<AudioClip>("Boop");
+        Qubit          = bundle.LoadAsset<AudioClip>("QubitClick");
     }
 
     public void RegisterMenuSoundSet(string name, AudioClip openSound = null, AudioClip closeSound = null)
@@ -188,6 +195,7 @@ public class MenuSoundsHandler : Singleton<MenuSoundsHandler>
                     nameof(Creamy)      => Creamy,
                     nameof(Minimal)     => Minimal,
                     nameof(Boop)        => Boop,
+                    nameof(Qubit)        => Qubit,
                     var _               => throw new ArgumentOutOfRangeException(),
             };
 
