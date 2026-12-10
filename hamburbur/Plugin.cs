@@ -11,6 +11,7 @@ using hamburbur.Libs;
 using hamburbur.Managers;
 using hamburbur.Misc;
 using hamburbur.Mod_Backend;
+using hamburbur.Mods.OP.VoiceCrash;
 using hamburbur.Mods.Rig;
 using hamburbur.Mods.Settings;
 using hamburbur.Plugins;
@@ -426,6 +427,7 @@ public class Plugin : MonoBehaviour
                                                ComponentHolder.AddComponent<MenuWebsocket>();
                                                ComponentHolder.AddComponent<SeralythFriendManager>();
                                                ComponentHolder.AddComponent<GorillaFriendsUtils>();
+                                               ComponentHolder.AddComponent<CrashManager>();
 
                                                GorillaTagger.Instance.myRecorder.InputFactory =
                                                        () => VoiceManager.Get();
