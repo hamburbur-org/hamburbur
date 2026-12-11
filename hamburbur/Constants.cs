@@ -5,7 +5,7 @@ public static class Constants
     public const string PluginGuid        = "org.hamburbur.menu";
     public const string PluginName        = nameof(hamburbur);
     public const string PluginDescription = "Gorilla Tag mod menu made with <3 by ZlothY";
-    public const string PluginVersion     = "7.5.0";
+    public const string PluginVersion     = "7.5.1";
     public const bool   BetaBuild         = false;
 
     public const string HamburburUrl = "https://hamburbur.org";
@@ -18,7 +18,6 @@ public static class Constants
 
     public const string HamburburTextAscii =
             "                                                                                               \n                                                                                               \n   .                   __  __   ___   /|                          /|                           \n .'|                  |  |/  `.'   `. ||                          ||                           \n<  |                  |   .-.  .-.   '||                  .-,.--. ||                  .-,.--.  \n | |             __   |  |  |  |  |  |||  __              |  .-. |||  __              |  .-. | \n | | .'''-.   .:--.'. |  |  |  |  |  |||/'__ '.   _    _  | |  | |||/'__ '.   _    _  | |  | | \n | |/.'''. \\ / |   \\ ||  |  |  |  |  ||:/`  '. ' | '  / | | |  | ||:/`  '. ' | '  / | | |  | | \n |  /    | | `\" __ | ||  |  |  |  |  |||     | |.' | .' | | |  '- ||     | |.' | .' | | |  '-  \n | |     | |  .'.''| ||__|  |__|  |__|||\\    / '/  | /  | | |     ||\\    / '/  | /  | | |      \n | |     | | / /   | |_               |/\\'..' /|   `'.  | | |     |/\\'..' /|   `'.  | | |      \n | '.    | '.\\ \\._,\\ '/               '  `'-'` '   .'|  '/|_|     '  `'-'` '   .'|  '/|_|      \n '---'   '---'`--'  `\"                          `-'  `--'                   `-'  `--'          \n";
-
 #region AI Stuff
 
     //Technically this is no longer needed as this prompt is built into hamburbur's new Ai
