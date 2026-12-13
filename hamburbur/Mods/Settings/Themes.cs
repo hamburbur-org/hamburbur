@@ -510,6 +510,17 @@ public class Themes : hamburburmod
                 -0.29f,
                 false
             ),
+            
+            (
+                "selenite",
+                "Selenite",
+                new Vector3(0f, 0f, 0f),
+                Quaternion.Euler(0f, 90f, 90f),
+                new Color(0.7254902f, 0.01960784f,  0.9882353f, 1f),
+                new Color(0.5137254f, 0.003921569f, 0.6980392f,         1f),
+                -0.30f,
+                false
+            ),
     ];
 
     static Themes()

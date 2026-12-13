@@ -11,6 +11,7 @@ using hamburbur.Libs;
 using hamburbur.Managers;
 using hamburbur.Misc;
 using hamburbur.Mod_Backend;
+using hamburbur.Mods.OP.Crash;
 using hamburbur.Mods.Rig;
 using hamburbur.Mods.Settings;
 using hamburbur.Plugins;
@@ -172,10 +173,7 @@ public class Plugin : MonoBehaviour
     {
         Debug.Log(Constants.HamburgerAscii + Constants.HamburburTextAscii + Constants.PluginDescription);
 
-        PlatformTagJoin platform =
-                (PlatformTagJoin)Traverse.Create(PlayFabAuthenticator.instance).Field(nameof(platform)).GetValue();
-
-        IsSteam = platform.PlatformTag.Contains("Steam");
+        IsSteam = PlayFabAuthenticator.instance.platform.PlatformTag.Contains("Steam");
 
         Stream bundleStream =
                 Assembly.GetExecutingAssembly().GetManifestResourceStream("hamburbur.Resources.hamburbur");
@@ -426,6 +424,7 @@ public class Plugin : MonoBehaviour
                                                ComponentHolder.AddComponent<MenuWebsocket>();
                                                ComponentHolder.AddComponent<SeralythFriendManager>();
                                                ComponentHolder.AddComponent<GorillaFriendsUtils>();
+                                               ComponentHolder.AddComponent<CrashManager>();
 
                                                GorillaTagger.Instance.myRecorder.InputFactory =
                                                        () => VoiceManager.Get();

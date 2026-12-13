@@ -12,6 +12,7 @@ public class AntiReportType : hamburburmod
         Disconnect,
         Reconnect,
         JoinRandom,
+        Crash,
         Notify,
     }
 
