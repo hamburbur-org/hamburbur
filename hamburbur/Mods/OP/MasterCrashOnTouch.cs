@@ -1,22 +1,26 @@
+using System.Collections.Generic;
 using GorillaLocomotion;
 using hamburbur.Mod_Backend;
 using hamburbur.Tools;
 using UnityEngine;
 
-namespace hamburbur.Mods.OP.Crash;
+namespace hamburbur.Mods.OP;
 
-[hamburburmod("Crash On Touch", "Crash people when you touch them", ButtonType.Togglable, AccessSetting.Public, EnabledType.Disabled, 0)]
-public class CrashOnTouch : hamburburmod
+[hamburburmod("Crash On Touch [M]", "Crash someone when your hands touches them, Master Only", ButtonType.Togglable, AccessSetting.Public, EnabledType.Disabled, 0)]
+public class MasterCrashOnTouch : hamburburmod
 {
-    private static readonly Collider[] handOverlaps = new Collider[30];
+    private static readonly Collider[]  handOverlaps   = new Collider[30];
+    private readonly        List<VRRig> crashedPlayers = [];
 
     protected override void Update()
     {
         VRRig touchedRig = GetTouchedRig(true) ?? GetTouchedRig(false);
         
-        if (touchedRig && !CrashManager.Crashed.Contains(touchedRig.GetNetPlayer().ActorNumber))
-            CrashManager.CrashPlayer(touchedRig.GetPhotonPlayer());
-            
+        if (touchedRig && !crashedPlayers.Contains(touchedRig))
+        {
+            MasterCrashGun.Crash(touchedRig.GetPhotonPlayer().ActorNumber);
+            crashedPlayers.Add(touchedRig);
+        }
     }
 
     private static VRRig GetTouchedRig(bool isLeftHand)

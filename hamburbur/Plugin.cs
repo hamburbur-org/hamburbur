@@ -11,13 +11,11 @@ using hamburbur.Libs;
 using hamburbur.Managers;
 using hamburbur.Misc;
 using hamburbur.Mod_Backend;
-using hamburbur.Mods.OP.Crash;
 using hamburbur.Mods.Rig;
 using hamburbur.Mods.Settings;
 using hamburbur.Plugins;
 using hamburbur.Server_Api_Communicator;
 using hamburbur.Tools;
-using HarmonyLib;
 using Newtonsoft.Json.Linq;
 using Photon.Pun;
 using Photon.Voice.Unity;
@@ -424,7 +422,6 @@ public class Plugin : MonoBehaviour
                                                ComponentHolder.AddComponent<MenuWebsocket>();
                                                ComponentHolder.AddComponent<SeralythFriendManager>();
                                                ComponentHolder.AddComponent<GorillaFriendsUtils>();
-                                               ComponentHolder.AddComponent<CrashManager>();
 
                                                GorillaTagger.Instance.myRecorder.InputFactory =
                                                        () => VoiceManager.Get();

@@ -5,7 +5,6 @@ using System.Linq;
 using GorillaNetworking;
 using hamburbur.Managers;
 using hamburbur.Mod_Backend;
-using hamburbur.Mods.OP.Crash;
 using hamburbur.Mods.Settings;
 using hamburbur.Tools;
 using UnityEngine;
@@ -80,12 +79,6 @@ public class AntiReport : hamburburmod
                     JoinRandom();
                     actionText = "Joining a random public.";
 
-                    break;
-                }
-
-                case AntiReportType.AntiReportTypes.Crash:
-                {
-                    CrashManager.CrashPlayer(rig.GetPhotonPlayer());
                     break;
                 }
 
