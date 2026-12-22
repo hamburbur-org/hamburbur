@@ -53,6 +53,7 @@ public enum GunColourPreset
     ThemePulse,
     ThemeGradient,
     Rainbow,
+    StaticRainbow,
     Fire,
     Ocean,
     Neon,
@@ -297,6 +298,11 @@ public class GunLib
             case GunColourPreset.Rainbow:
                 startColour = Color.HSVToRGB(Mathf.Repeat(Time.time * 0.15f,         1f), 1f, 1f);
                 endColour   = Color.HSVToRGB(Mathf.Repeat(Time.time * 0.15f + 0.25f, 1f), 1f, 1f);
+
+                break;
+            
+            case GunColourPreset.StaticRainbow:
+               startColour = endColour = Color.HSVToRGB(Mathf.Repeat(Time.time * 0.15f, 1f), 1f, 1f);
 
                 break;
 

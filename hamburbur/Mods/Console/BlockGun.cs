@@ -9,7 +9,7 @@ namespace hamburbur.Mods.Console;
 
 [hamburburmod(                   "Block Gun",          "A gun that lets you block anyone locally who has console", ButtonType.Togglable,
         AccessSetting.AdminOnly, EnabledType.Disabled, 0)]
-public class BlockGun : hamburburmod
+public class ConsoleBlockGun : hamburburmod
 {
     public static string BlockedPath = Path.Combine(Path.Combine(Paths.GameRootPath, nameof(Console)), "blocked.txt");
 

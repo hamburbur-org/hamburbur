@@ -307,7 +307,8 @@ public static class BanErrorPatch
     [HarmonyPatch(
             typeof(GorillaComputer),
             nameof(GorillaComputer.GeneralFailureMessage),
-            typeof(string))]
+            typeof(string),
+            typeof(GorillaComputer.FailureScreen))]
     private static class GeneralFailureMessagePatch
     {
         private static void Postfix(string failMessage)

@@ -110,6 +110,7 @@ public class ChangeGunColour : hamburburmod
             "Theme Pulse",
             "Theme Gradient",
             "Rainbow",
+            "Static Rainbow",
             "Fire",
             "Ocean",
             "Neon",

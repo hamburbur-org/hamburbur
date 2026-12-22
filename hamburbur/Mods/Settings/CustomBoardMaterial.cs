@@ -37,6 +37,8 @@ public class CustomBoardMaterial : hamburburmod
         materials.Add("Black", new Material(Shaders.UberShader) { color = Color.gray1, });
 
         materials.Add("Slate Blue", new Material(Shaders.UberShader) { color = Color.mediumSlateBlue, });
+        
+        materials.Add("Rainbow Gradient", Plugin.Instance.HamburburBundle.LoadAsset<Material>("RainbowGradient"));
 
         materials.Add("Default Gorilla Tag", new Material(Shaders.UberShader) { color = new Color32(0, 53, 3, 255), });
 

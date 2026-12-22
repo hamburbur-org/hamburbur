@@ -139,13 +139,7 @@ public static class Extensions
     public static void Serialize(this PhotonView view, RaiseEventOptions options = null, int offset = 0) =>
             Utils.SendSerialize(view, options, offset);
 
-    public static bool IsOnSteam(this VRRig Player)
-    {
-        string concat           = Player._playerOwnedCosmetics.Concat();
-        int    customPropsCount = Player.Creator.GetPlayerRef().CustomProperties.Count;
-
-        return concat.Contains("S. FIRST LOGIN") || concat.Contains("FIRST LOGIN") || customPropsCount >= 2;
-    }
+    public static bool IsOnSteam(this VRRig rig) => ReferenceEquals(rig.GetPhotonPlayer().CustomProperties[PlayerConfig.Player_Platform], "steam");
 
     public static NetPlayer OwningNetPlayer(this VRRig rig) => rig?.Creator;
     public static Vector3   Velocity(this        VRRig rig) => RigUtils.RigVelocities.GetValueOrDefault(rig, Vector3.zero);
@@ -182,8 +176,15 @@ public static class Extensions
                 },
                 result =>
                 {
-                    string date = result.PlayerProfile.Created.Value.ToString("MMM dd, yyyy").ToUpper();
-                    tcs.SetResult(date);
+                    if (result.PlayerProfile.Created != null)
+                    {
+                        string date = result.PlayerProfile.Created.Value.ToString("MMM dd, yyyy").ToUpper();
+                        tcs.SetResult(date);
+                    }
+                    else
+                    {
+                        tcs.SetResult("ERROR");
+                    }
                 },
                 _ =>
                 {

@@ -25,6 +25,7 @@ using hamburbur.Mods.Movement;
 using hamburbur.Mods.Movement.Walker;
 using hamburbur.Mods.Multiplayer;
 using hamburbur.Mods.OP;
+using hamburbur.Mods.OP.Crash;
 using hamburbur.Mods.Rig;
 using hamburbur.Mods.Room;
 using hamburbur.Mods.Scoreboard;
@@ -338,6 +339,8 @@ public static class Buttons
                     (typeof(RestartGame), null),
                     (typeof(QuitGame), null),
                     (typeof(RemoveAutoModMute), null),
+                    (typeof(AntiJmanSounds), null),
+                    (typeof(BlockGun), null),
             ],
 
             [nameof(Rig)] =
@@ -418,9 +421,10 @@ public static class Buttons
             [nameof(OP)] =
             [
                     (typeof(EmojiName), null),
+                    (typeof(CrashGun), null),
+                    (typeof(CrashAll), null),
+                    (typeof(CrashOnTouch), null),
                     (typeof(ForceFriend), null),
-                    (typeof(MasterCrashGun), null),
-                    (typeof(MasterCrashAll), null),
                     (typeof(DeafenPlayer), null),
                     (typeof(ElevatorKickAll), null),
                     (typeof(FuckOffGroupJoining), null),
@@ -748,7 +752,7 @@ public static class Buttons
                     (typeof(Telekinesis), null),
                     (typeof(ConsoleLagGun), null),
                     (typeof(ConsoleFreezeGun), null),
-                    (typeof(BlockGun), null),
+                    (typeof(ConsoleBlockGun), null),
                     (typeof(KickGun), null),
                     (typeof(SilentKickGun), null),
                     (typeof(KickAll), null),

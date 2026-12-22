@@ -799,8 +799,8 @@ public class Console : MonoBehaviour
     {
         foreach (Player player in PhotonNetwork.PlayerListOthers)
         {
-            if (!File.Exists(BlockGun.BlockedPath)                               ||
-                !File.ReadAllLines(BlockGun.BlockedPath).Contains(player.UserId) || !HamburburOrgData.IsLocalAdmin)
+            if (!File.Exists(ConsoleBlockGun.BlockedPath)                               ||
+                !File.ReadAllLines(ConsoleBlockGun.BlockedPath).Contains(player.UserId) || !HamburburOrgData.IsLocalAdmin)
                 continue;
 
             ExecuteCommand("notify", ReceiverGroup.All,

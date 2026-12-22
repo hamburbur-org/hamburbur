@@ -66,7 +66,7 @@ public class HamburburPromotionManager : Singleton<HamburburPromotionManager>
         
         // My slop is better than another axioms slop
         // https://files.hamburbur.org/hamburburSlopIsBetter.png
-        GameObject.Find("Networking Scripts/BundleManager/TreeRoomBundles/Canvas/EndCap_Treeroom")?.Destroy();
+        GameObject.Find("Networking Scripts/BundleManager/TreeRoomBundles")?.Destroy();
     }
 
     public void CreateStumpStatus(string text, Texture2D icon)
